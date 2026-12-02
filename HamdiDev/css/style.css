@@ -1,0 +1,1842 @@
+/* ============ Reset & Variables ============ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    text-decoration: none;
+    border: none;
+    outline: none;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --bg-color: #050b14;
+    --second-bg-color: rgba(10, 20, 35, 0.78);
+    --text-color: #e6f1ff;
+    --muted-color: #8ba3c0;
+    --main-color: #00ff9c;
+    --accent-color: #00c8ff;
+    --code-font: 'Fira Code', monospace;
+}
+
+html {
+    font-size: 62.5%;
+    overflow-x: hidden;
+}
+
+body {
+    background: var(--bg-color);
+    color: var(--text-color);
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ============ Background ya teknolojia / code ============ */
+#code-bg {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -3;
+    opacity: 0.55;
+}
+
+.bg-grid {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background-image:
+        linear-gradient(rgba(0, 255, 156, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 156, 0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+    mask-image: radial-gradient(ellipse at center, #000 30%, transparent 85%);
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 85%);
+}
+
+.bg-glow {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(0, 200, 255, 0.14), transparent 40%),
+        radial-gradient(circle at 85% 75%, rgba(0, 255, 156, 0.12), transparent 40%),
+        linear-gradient(180deg, rgba(5, 11, 20, 0.35), rgba(5, 11, 20, 0.7));
+    pointer-events: none;
+}
+
+/* ============ Scroll progress ============ */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0;
+    background: linear-gradient(90deg, var(--main-color), var(--accent-color));
+    box-shadow: 0 0 10px var(--main-color);
+    z-index: 200;
+}
+
+/* ============ Header ============ */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 2rem 9%;
+    background: rgba(5, 11, 20, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0, 255, 156, 0.15);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+}
+
+.logo {
+    font-family: var(--code-font);
+    font-size: 2.6rem;
+    color: var(--text-color);
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.logo span {
+    color: var(--main-color);
+    text-shadow: 0 0 12px rgba(0, 255, 156, 0.7);
+}
+
+.logo:hover {
+    transform: scale(1.05);
+}
+
+.navbar a {
+    font-size: 1.7rem;
+    color: var(--text-color);
+    margin-left: 4rem;
+    font-weight: 500;
+    transition: 0.3s ease;
+    border-bottom: 3px solid transparent;
+    padding-bottom: 0.4rem;
+}
+
+.navbar a:hover,
+.navbar a.active {
+    color: var(--main-color);
+    border-bottom-color: var(--main-color);
+}
+
+#menu-icon {
+    font-size: 3.6rem;
+    color: var(--main-color);
+    cursor: pointer;
+    display: none;
+}
+
+/* ============ Sections ============ */
+section {
+    min-height: 100vh;
+    padding: 10rem 9% 2rem;
+}
+
+.heading {
+    font-size: 5.2rem;
+    text-align: center;
+    margin-bottom: 5rem;
+    font-weight: 700;
+}
+
+.heading span {
+    color: var(--main-color);
+    text-shadow: 0 0 18px rgba(0, 255, 156, 0.45);
+}
+
+/* ============ Buttons ============ */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 1.2rem 3.2rem;
+    background: var(--main-color);
+    border-radius: 4rem;
+    box-shadow: 0 0 18px rgba(0, 255, 156, 0.45);
+    font-size: 1.6rem;
+    color: var(--bg-color);
+    letter-spacing: 0.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.4s ease;
+}
+
+.btn i {
+    font-size: 2rem;
+}
+
+.btn:hover {
+    box-shadow: none;
+    background: transparent;
+    color: var(--main-color);
+    outline: 2px solid var(--main-color);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--text-color);
+    box-shadow: none;
+    border: 2px solid rgba(0, 255, 156, 0.5);
+}
+
+.btn-outline:hover {
+    background: var(--main-color);
+    color: var(--bg-color);
+    outline: none;
+    border-color: var(--main-color);
+    box-shadow: 0 0 18px rgba(0, 255, 156, 0.45);
+}
+
+.header-quote {
+    padding: 1rem 2.4rem;
+    font-size: 1.4rem;
+    letter-spacing: 0.05rem;
+}
+
+/* ============ Home ============ */
+.home {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6rem;
+    padding-top: 12rem;
+}
+
+.home-content {
+    max-width: 66rem;
+}
+
+.home-content h3 {
+    font-size: 3.2rem;
+    font-weight: 700;
+}
+
+.home-content h3:nth-of-type(2) {
+    margin-bottom: 2rem;
+}
+
+.home-content h1 {
+    font-size: 6.4rem;
+    font-weight: 700;
+    line-height: 1.3;
+    background: linear-gradient(90deg, var(--text-color), var(--main-color));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.multiple-text {
+    color: var(--main-color);
+    font-family: var(--code-font);
+    text-shadow: 0 0 14px rgba(0, 255, 156, 0.5);
+}
+
+.home-content p {
+    font-size: 1.6rem;
+    line-height: 1.8;
+    color: var(--muted-color);
+}
+
+.hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.4rem;
+    margin: 3rem 0 2.4rem;
+}
+
+.hero-cta .btn {
+    padding: 1.2rem 2.4rem;
+    font-size: 1.5rem;
+}
+
+.hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.4rem;
+    font-family: var(--code-font);
+    font-size: 1.3rem;
+    color: var(--muted-color);
+}
+
+.hero-meta i {
+    color: var(--main-color);
+    font-size: 1.8rem;
+    vertical-align: middle;
+    margin-right: 0.4rem;
+}
+
+.social-media {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin: 2.6rem 0 0;
+}
+
+.social-media a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 4.6rem;
+    height: 4.6rem;
+    background: transparent;
+    border: 2px solid var(--main-color);
+    border-radius: 50%;
+    font-size: 2.4rem;
+    color: var(--main-color);
+    transition: 0.4s ease;
+}
+
+.social-media a:hover {
+    background: var(--main-color);
+    color: var(--bg-color);
+    box-shadow: 0 0 22px var(--main-color);
+    transform: translateY(-4px);
+}
+
+.social-media.small {
+    margin: 0;
+    gap: 1rem;
+}
+
+.social-media.small a {
+    width: 3.8rem;
+    height: 3.8rem;
+    font-size: 2rem;
+}
+
+.home-img,
+.about-img {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+/* ---- Fremu ya picha ya Home: mtu ndani ya fremu ya tech, kichwa kinatokeza juu ---- */
+.photo-frame {
+    position: relative;
+    width: min(44rem, 38vw);
+    aspect-ratio: 401 / 380;
+    margin-top: 4rem;
+}
+
+.photo-shape {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 70%;
+    border-radius: 3rem;
+    border: 2px solid rgba(0, 255, 156, 0.6);
+    background:
+        linear-gradient(rgba(0, 255, 156, 0.07) 1px, transparent 1px) 0 0 / 28px 28px,
+        linear-gradient(90deg, rgba(0, 255, 156, 0.07) 1px, transparent 1px) 0 0 / 28px 28px,
+        linear-gradient(160deg, rgba(0, 255, 156, 0.22), rgba(0, 200, 255, 0.12) 55%, rgba(5, 11, 20, 0.75));
+    box-shadow: 0 0 45px rgba(0, 255, 156, 0.28), inset 0 0 40px rgba(0, 200, 255, 0.15);
+    z-index: 0;
+}
+
+/* Mstari wa nukta nje ya fremu */
+.photo-shape::before {
+    content: "";
+    position: absolute;
+    inset: -1.4rem;
+    border: 1px dashed rgba(0, 200, 255, 0.45);
+    border-radius: 4.2rem;
+}
+
+.photo-frame img {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: bottom;
+    clip-path: inset(-40% -10% 0 -10% round 0 0 3rem 3rem);
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+}
+
+/* Beji za teknolojia zinazoelea */
+.tech-chip {
+    position: absolute;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.9rem 1.5rem;
+    font-family: var(--code-font);
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--text-color);
+    background: rgba(10, 20, 35, 0.88);
+    border: 1px solid rgba(0, 255, 156, 0.45);
+    border-radius: 1.4rem;
+    box-shadow: 0 0 18px rgba(0, 255, 156, 0.22);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    animation: floatImage 5s ease-in-out infinite;
+    white-space: nowrap;
+}
+
+.tech-chip i {
+    font-size: 2.2rem;
+    color: var(--main-color);
+}
+
+.chip-html { top: 22%; left: -7%; animation-delay: 0s; }
+.chip-css { top: 45%; right: -9%; animation-delay: -1.6s; }
+.chip-js { bottom: 24%; left: -9%; animation-delay: -3.2s; }
+.chip-status { bottom: -2rem; right: 6%; animation-delay: -2.2s; font-size: 1.3rem; }
+
+.chip-status .dot {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    background: var(--main-color);
+    box-shadow: 0 0 10px var(--main-color);
+    animation: pulseDot 1.6s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+}
+
+@keyframes floatImage {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-1.4rem); }
+}
+
+/* ============ Focus strip ============ */
+.focus-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem 4rem;
+    padding: 2.4rem 9%;
+    background: var(--second-bg-color);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-top: 1px solid rgba(0, 255, 156, 0.15);
+    border-bottom: 1px solid rgba(0, 255, 156, 0.15);
+}
+
+.strip-label {
+    font-family: var(--code-font);
+    font-size: 1.2rem;
+    letter-spacing: 0.2rem;
+    text-transform: uppercase;
+    color: var(--muted-color);
+}
+
+.focus-strip ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.6rem 3.4rem;
+}
+
+.focus-strip li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 1.5rem;
+    font-weight: 500;
+}
+
+.focus-strip li i {
+    font-size: 2.2rem;
+    color: var(--main-color);
+}
+
+/* ============ About ============ */
+.about {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8rem;
+    background: var(--second-bg-color);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+/* Picha ya About: fremu ya mstatili wenye mwanga */
+.about-img {
+    width: 28vw;
+    max-width: 42rem;
+}
+
+.about-img::before {
+    content: "";
+    position: absolute;
+    inset: 1.6rem -1.6rem -1.6rem 1.6rem;
+    border: 2px dashed rgba(0, 200, 255, 0.45);
+    border-radius: 3rem;
+}
+
+.about-img img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 3rem;
+    border: 2px solid rgba(0, 255, 156, 0.6);
+    box-shadow: 0 0 40px rgba(0, 255, 156, 0.28);
+    display: block;
+}
+
+.about-content .heading {
+    text-align: left;
+    margin-bottom: 2rem;
+}
+
+.about-content h3 {
+    font-size: 2.6rem;
+    font-family: var(--code-font);
+    color: var(--accent-color);
+}
+
+.about-content p {
+    font-size: 1.6rem;
+    line-height: 1.8;
+    margin: 2rem 0 2rem;
+    color: var(--muted-color);
+}
+
+/* ============ Vichwa vya sehemu (eyebrow + headline) ============ */
+.section-head {
+    margin-bottom: 4.6rem;
+    max-width: 72rem;
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    font-family: var(--code-font);
+    font-size: 1.2rem;
+    letter-spacing: 0.2rem;
+    text-transform: uppercase;
+    color: var(--accent-color);
+    margin-bottom: 1.4rem;
+}
+
+.eyebrow::before {
+    content: "";
+    width: 3.2rem;
+    height: 1px;
+    background: var(--accent-color);
+}
+
+.section-head h2 {
+    font-size: 4.6rem;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.05rem;
+}
+
+.section-head h2 em {
+    font-style: normal;
+    color: var(--main-color);
+    text-shadow: 0 0 18px rgba(0, 255, 156, 0.4);
+}
+
+.section-head p {
+    font-size: 1.6rem;
+    line-height: 1.7;
+    color: var(--muted-color);
+    margin-top: 1.4rem;
+    max-width: 56rem;
+}
+
+/* ============ Services (kadi ndogo, mtindo wa kipekee) ============ */
+.services {
+    min-height: auto;
+    padding-top: 8rem;
+    padding-bottom: 8rem;
+}
+
+.services-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+
+.services-box {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 2.2rem;
+    padding: 2.4rem 2.6rem;
+    border-radius: 1.4rem;
+    border: 1px solid rgba(0, 255, 156, 0.14);
+    background:
+        linear-gradient(135deg, rgba(0, 255, 156, 0.07), transparent 60%),
+        var(--second-bg-color);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: 0.4s ease;
+}
+
+/* Pembe za neon (kama fremu ya code editor) */
+.services-box::before,
+.services-box::after {
+    content: "";
+    position: absolute;
+    width: 2.2rem;
+    height: 2.2rem;
+    border: 2px solid var(--main-color);
+    transition: 0.4s ease;
+    pointer-events: none;
+}
+
+.services-box::before {
+    top: -1px;
+    left: -1px;
+    border-right: none;
+    border-bottom: none;
+    border-top-left-radius: 1.4rem;
+}
+
+.services-box::after {
+    right: -1px;
+    bottom: -1px;
+    border-left: none;
+    border-top: none;
+    border-bottom-right-radius: 1.4rem;
+}
+
+.services-box:hover {
+    transform: translateY(-0.4rem);
+    border-color: rgba(0, 255, 156, 0.4);
+    box-shadow: 0 0 26px rgba(0, 255, 156, 0.2);
+}
+
+.services-box:hover::before,
+.services-box:hover::after {
+    width: 5rem;
+    height: 5rem;
+}
+
+.services-box.featured {
+    border-color: rgba(0, 255, 156, 0.4);
+    background:
+        linear-gradient(135deg, rgba(0, 255, 156, 0.16), rgba(0, 200, 255, 0.05) 70%),
+        var(--second-bg-color);
+}
+
+/* Alama ndani ya umbo la hexagon */
+.svc-icon {
+    flex: 0 0 6rem;
+    height: 6.6rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(160deg, rgba(0, 255, 156, 0.35), rgba(0, 200, 255, 0.15));
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+.svc-icon i {
+    font-size: 2.8rem;
+    color: var(--main-color);
+    text-shadow: 0 0 14px rgba(0, 255, 156, 0.7);
+}
+
+.svc-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.svc-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+}
+
+.svc-top h3 {
+    font-size: 2rem;
+}
+
+.box-num {
+    font-family: var(--code-font);
+    font-size: 1.2rem;
+    color: var(--muted-color);
+}
+
+.svc-body p {
+    font-size: 1.4rem;
+    line-height: 1.6;
+    color: var(--muted-color);
+    margin: 0.6rem 0 1.2rem;
+}
+
+.svc-tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.svc-tags li {
+    font-family: var(--code-font);
+    font-size: 1.1rem;
+    color: var(--accent-color);
+    border: 1px solid rgba(0, 200, 255, 0.35);
+    border-radius: 2rem;
+    padding: 0.3rem 1rem;
+}
+
+.card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 1.4rem;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--main-color);
+}
+
+.card-link i {
+    font-size: 2rem;
+    transition: 0.3s ease;
+}
+
+.card-link:hover i {
+    transform: translateX(6px);
+}
+
+/* ============ Process ============ */
+.process {
+    min-height: auto;
+    padding-top: 8rem;
+    padding-bottom: 8rem;
+    background: var(--second-bg-color);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3rem;
+}
+
+.step {
+    position: relative;
+}
+
+.step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 2.8rem;
+    left: 7.4rem;
+    right: -1.4rem;
+    border-top: 1px dashed rgba(0, 255, 156, 0.4);
+}
+
+.step-icon {
+    width: 5.6rem;
+    height: 5.6rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 1.4rem;
+    background: rgba(0, 255, 156, 0.1);
+    border: 1px solid rgba(0, 255, 156, 0.45);
+    box-shadow: 0 0 20px rgba(0, 255, 156, 0.2);
+    margin-bottom: 2rem;
+}
+
+.step-icon i {
+    font-size: 2.8rem;
+    color: var(--main-color);
+}
+
+.step-label {
+    font-family: var(--code-font);
+    font-size: 1.2rem;
+    letter-spacing: 0.15rem;
+    text-transform: uppercase;
+    color: var(--accent-color);
+}
+
+.step h3 {
+    font-size: 2rem;
+    margin: 0.6rem 0 0.8rem;
+}
+
+.step p {
+    font-size: 1.5rem;
+    line-height: 1.7;
+    color: var(--muted-color);
+}
+
+/* ============ Toolkit ============ */
+.toolkit {
+    min-height: auto;
+    padding-top: 8rem;
+    padding-bottom: 8rem;
+}
+
+.toolkit-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+}
+
+.tool-group {
+    background: var(--second-bg-color);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(0, 255, 156, 0.18);
+    border-radius: 2rem;
+    padding: 3rem 2.6rem;
+    transition: 0.4s ease;
+}
+
+.tool-group:hover {
+    border-color: var(--main-color);
+    box-shadow: 0 0 26px rgba(0, 255, 156, 0.25);
+}
+
+.tool-group.featured {
+    border-color: rgba(0, 255, 156, 0.6);
+    box-shadow: 0 0 30px rgba(0, 255, 156, 0.2);
+}
+
+.tool-group h4 {
+    font-family: var(--code-font);
+    font-size: 1.3rem;
+    letter-spacing: 0.15rem;
+    text-transform: uppercase;
+    color: var(--main-color);
+    margin-bottom: 2rem;
+}
+
+.tool-group ul {
+    list-style: none;
+}
+
+.tool-group li {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    font-size: 1.6rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.tool-group li:last-child {
+    border-bottom: none;
+}
+
+.tool-group li i {
+    font-size: 2.4rem;
+    color: var(--accent-color);
+}
+
+.tool-group.featured li i {
+    color: var(--main-color);
+}
+
+/* ============ Portfolio ============ */
+.portfolio {
+    min-height: auto;
+    padding-top: 8rem;
+    padding-bottom: 8rem;
+    background: var(--second-bg-color);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.portfolio-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
+    gap: 2.5rem;
+}
+
+.portfolio-box {
+    display: flex;
+    flex-direction: column;
+    background: rgba(5, 11, 20, 0.7);
+    border: 1px solid rgba(0, 255, 156, 0.2);
+    border-radius: 2rem;
+    overflow: hidden;
+    transition: 0.45s ease;
+}
+
+.portfolio-box:hover {
+    transform: translateY(-0.8rem);
+    border-color: var(--main-color);
+    box-shadow: 0 0 30px rgba(0, 255, 156, 0.28);
+}
+
+.portfolio-thumb {
+    height: 22rem;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(0, 255, 156, 0.15), rgba(0, 200, 255, 0.15));
+}
+
+.portfolio-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: 0.5s ease;
+}
+
+.portfolio-box:hover .portfolio-thumb img {
+    transform: scale(1.08);
+}
+
+.portfolio-body {
+    padding: 2.4rem 2.4rem 2.8rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
+}
+
+.tag {
+    font-family: var(--code-font);
+    font-size: 1.2rem;
+    color: var(--main-color);
+    border: 1px solid rgba(0, 255, 156, 0.45);
+    border-radius: 2rem;
+    padding: 0.3rem 1.2rem;
+    margin-bottom: 1.2rem;
+}
+
+.portfolio-body h4 {
+    font-size: 2.4rem;
+    margin-bottom: 0.8rem;
+}
+
+.portfolio-body p {
+    font-size: 1.5rem;
+    line-height: 1.7;
+    color: var(--muted-color);
+    margin-bottom: 2rem;
+}
+
+.project-link {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--main-color);
+    transition: 0.3s ease;
+}
+
+.project-link i {
+    font-size: 2.2rem;
+    transition: 0.3s ease;
+}
+
+.project-link:hover i {
+    transform: translateX(6px);
+}
+
+/* ============ CTA banner ============ */
+.cta-wrap {
+    padding: 7rem 9% 2rem;
+}
+
+.cta-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 3rem;
+    padding: 4.4rem 5rem;
+    border-radius: 2.4rem;
+    border: 1px solid rgba(0, 255, 156, 0.4);
+    background:
+        radial-gradient(circle at 90% 20%, rgba(0, 200, 255, 0.25), transparent 50%),
+        linear-gradient(120deg, rgba(0, 255, 156, 0.16), rgba(0, 200, 255, 0.12));
+    box-shadow: 0 0 40px rgba(0, 255, 156, 0.15);
+}
+
+.cta-banner h2 {
+    font-size: 3.4rem;
+    margin-bottom: 0.8rem;
+}
+
+.cta-banner p {
+    font-size: 1.6rem;
+    color: var(--muted-color);
+}
+
+/* ============ Contact (muundo mpya) ============ */
+.contact {
+    min-height: auto;
+    padding-top: 8rem;
+    padding-bottom: 8rem;
+}
+
+.contact-wrap {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 3rem;
+    align-items: stretch;
+}
+
+/* ---- Upande wa kushoto: radar + mawasiliano ---- */
+.contact-info {
+    padding: 3rem 2.6rem;
+    border-radius: 2.2rem;
+    border: 1px solid rgba(0, 255, 156, 0.18);
+    background:
+        radial-gradient(circle at 20% 0%, rgba(0, 255, 156, 0.12), transparent 55%),
+        var(--second-bg-color);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.radar {
+    position: relative;
+    width: 20rem;
+    height: 20rem;
+    margin: 0 auto 1.6rem;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 255, 156, 0.5);
+    background:
+        repeating-radial-gradient(circle, transparent 0 2.7rem, rgba(0, 255, 156, 0.2) 2.7rem 2.8rem),
+        linear-gradient(rgba(0, 255, 156, 0.18) 1px, transparent 1px) center / 100% 1px no-repeat,
+        linear-gradient(90deg, rgba(0, 255, 156, 0.18) 1px, transparent 1px) center / 1px 100% no-repeat,
+        rgba(0, 255, 156, 0.04);
+    box-shadow: 0 0 40px rgba(0, 255, 156, 0.25), inset 0 0 30px rgba(0, 255, 156, 0.12);
+    overflow: hidden;
+}
+
+.radar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, rgba(0, 255, 156, 0.55), transparent 32%);
+    animation: spin 3.6s linear infinite;
+}
+
+.radar > i {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    font-size: 3.4rem;
+    color: var(--main-color);
+    text-shadow: 0 0 16px var(--main-color);
+    animation: pulseIcon 2s ease-in-out infinite;
+}
+
+.blip {
+    position: absolute;
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+    background: var(--accent-color);
+    box-shadow: 0 0 10px var(--accent-color);
+    animation: ping 3.6s ease-out infinite;
+}
+
+.blip.b1 { top: 22%; left: 66%; animation-delay: 0.4s; }
+.blip.b2 { top: 68%; left: 28%; animation-delay: 1.6s; }
+.blip.b3 { top: 40%; left: 18%; animation-delay: 2.6s; }
+
+.radar-text {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.8rem;
+    font-family: var(--code-font);
+    font-size: 1.3rem;
+    color: var(--muted-color);
+    margin-bottom: 2.6rem;
+}
+
+.dot-live {
+    display: inline-block;
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 50%;
+    background: var(--main-color);
+    box-shadow: 0 0 10px var(--main-color);
+    animation: pulseDot 1.6s ease-in-out infinite;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+    padding: 1.3rem 1.4rem;
+    margin-bottom: 1.2rem;
+    border-radius: 1.4rem;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.02);
+    color: var(--text-color);
+    transition: 0.35s ease;
+}
+
+a.info-item:hover {
+    transform: translateX(8px);
+    border-color: rgba(0, 255, 156, 0.5);
+    background: rgba(0, 255, 156, 0.07);
+}
+
+.info-icon {
+    position: relative;
+    flex: 0 0 4.6rem;
+    height: 4.6rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 1.2rem;
+    background: rgba(0, 255, 156, 0.12);
+    border: 1px solid rgba(0, 255, 156, 0.4);
+}
+
+.info-icon::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 1.2rem;
+    border: 1px solid var(--main-color);
+    animation: ringOut 2.4s ease-out infinite;
+}
+
+.info-icon i {
+    font-size: 2.4rem;
+    color: var(--main-color);
+}
+
+.info-item:hover .info-icon i {
+    animation: iconWiggle 0.7s ease;
+}
+
+.info-item small {
+    display: block;
+    font-family: var(--code-font);
+    font-size: 1.1rem;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+    color: var(--muted-color);
+}
+
+.info-item strong {
+    font-size: 1.5rem;
+    font-weight: 600;
+    word-break: break-word;
+}
+
+/* ---- Upande wa kulia: kadi ya fomu yenye border inayozunguka ---- */
+.contact-card {
+    position: relative;
+    padding: 2px;
+    border-radius: 2.2rem;
+    overflow: hidden;
+    box-shadow: 0 0 50px rgba(0, 255, 156, 0.18);
+}
+
+.contact-card::before {
+    content: "";
+    position: absolute;
+    inset: -60%;
+    background: conic-gradient(from 0deg, transparent 0 62%, var(--main-color), var(--accent-color), transparent 98%);
+    animation: spin 5s linear infinite;
+}
+
+.card-inner {
+    position: relative;
+    height: 100%;
+    border-radius: calc(2.2rem - 2px);
+    background:
+        linear-gradient(rgba(0, 255, 156, 0.04) 1px, transparent 1px) 0 0 / 100% 3.2rem,
+        #07101c;
+    overflow: hidden;
+}
+
+.card-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1.4rem 2rem;
+    background: rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid rgba(0, 255, 156, 0.15);
+}
+
+.win-dot {
+    width: 1.2rem;
+    height: 1.2rem;
+    border-radius: 50%;
+}
+
+.win-dot.r { background: #ff5f57; }
+.win-dot.y { background: #febc2e; }
+.win-dot.g { background: #28c840; }
+
+.card-bar .file {
+    margin-left: 1.2rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--code-font);
+    font-size: 1.3rem;
+    color: var(--muted-color);
+}
+
+.card-bar .file i {
+    color: var(--main-color);
+    font-size: 1.8rem;
+}
+
+.card-bar .status {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-family: var(--code-font);
+    font-size: 1.2rem;
+    color: var(--main-color);
+}
+
+.contact-card form {
+    padding: 2.6rem 2.8rem 3rem;
+}
+
+.code-line {
+    font-family: var(--code-font);
+    font-size: 1.5rem;
+    color: var(--muted-color);
+    margin-bottom: 2.6rem;
+}
+
+.code-line .kw { color: #c792ea; }
+.code-line .op { color: var(--text-color); }
+.code-line .str { color: var(--main-color); }
+
+.caret {
+    display: inline-block;
+    width: 0.8rem;
+    height: 1.7rem;
+    margin-left: 0.4rem;
+    background: var(--main-color);
+    vertical-align: text-bottom;
+    animation: blink 1s steps(1) infinite;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.2rem 1.8rem;
+}
+
+.field {
+    position: relative;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+.field > i {
+    position: absolute;
+    left: 1.5rem;
+    top: 1.6rem;
+    font-size: 2.2rem;
+    color: var(--muted-color);
+    transition: 0.3s ease;
+    z-index: 2;
+}
+
+.field input,
+.field textarea {
+    width: 100%;
+    padding: 1.7rem 1.6rem 1.7rem 5rem;
+    font-size: 1.5rem;
+    color: var(--text-color);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(0, 255, 156, 0.2);
+    border-radius: 1.2rem;
+    transition: 0.3s ease;
+    resize: none;
+}
+
+.field label {
+    position: absolute;
+    left: 5rem;
+    top: 1.8rem;
+    font-family: var(--code-font);
+    font-size: 1.4rem;
+    color: var(--muted-color);
+    pointer-events: none;
+    transition: 0.25s ease;
+}
+
+.field input:focus,
+.field textarea:focus {
+    border-color: var(--main-color);
+    background: rgba(0, 255, 156, 0.05);
+    box-shadow: 0 0 18px rgba(0, 255, 156, 0.25);
+}
+
+.field input:focus + label,
+.field input:not(:placeholder-shown) + label,
+.field textarea:focus + label,
+.field textarea:not(:placeholder-shown) + label {
+    top: -0.9rem;
+    left: 1.4rem;
+    padding: 0 0.7rem;
+    font-size: 1.1rem;
+    color: var(--main-color);
+    background: #07101c;
+}
+
+.field:focus-within > i {
+    color: var(--main-color);
+    animation: iconPop 0.45s ease;
+}
+
+.field::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--main-color), var(--accent-color));
+    transition: 0.4s ease;
+    translate: -50% 0;
+}
+
+.field:focus-within::after {
+    width: 92%;
+}
+
+.send-btn {
+    width: 100%;
+    justify-content: center;
+    margin-top: 2.6rem;
+    padding: 1.5rem 3rem;
+    font-size: 1.6rem;
+    overflow: hidden;
+    position: relative;
+}
+
+.send-btn i {
+    font-size: 2.2rem;
+    transition: 0.5s ease;
+}
+
+.send-btn:hover i {
+    transform: translate(6px, -6px) rotate(-12deg);
+}
+
+.send-btn.sent i {
+    animation: planeFly 1s ease forwards;
+}
+
+.form-note {
+    min-height: 2rem;
+    margin-top: 1.4rem;
+    text-align: center;
+    font-family: var(--code-font);
+    font-size: 1.3rem;
+    color: var(--main-color);
+}
+
+/* ============ Footer ============ */
+.footer {
+    padding: 6rem 9% 2.4rem;
+    background: var(--second-bg-color);
+    border-top: 1px solid rgba(0, 255, 156, 0.15);
+}
+
+.footer-top {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1.4fr 1fr;
+    gap: 4rem;
+}
+
+.footer-brand p {
+    font-size: 1.5rem;
+    line-height: 1.7;
+    color: var(--muted-color);
+    margin: 1.4rem 0 2rem;
+    max-width: 32rem;
+}
+
+.footer-col h4 {
+    font-size: 1.7rem;
+    margin-bottom: 1.8rem;
+}
+
+.footer-col a,
+.footer-col span {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 1.5rem;
+    color: var(--muted-color);
+    margin-bottom: 1.1rem;
+    transition: 0.3s ease;
+}
+
+.footer-col a:hover {
+    color: var(--main-color);
+}
+
+.footer-col i {
+    font-size: 2rem;
+    color: var(--main-color);
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 4rem;
+    padding-top: 2.2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-bottom p {
+    font-size: 1.4rem;
+    color: var(--muted-color);
+}
+
+.footer-tag {
+    font-family: var(--code-font);
+    font-size: 1.2rem;
+    letter-spacing: 0.2rem;
+    color: var(--muted-color);
+}
+
+/* ============ Kitufe cha kurudi juu ============ */
+.to-top {
+    position: fixed;
+    right: 2.4rem;
+    bottom: 2.4rem;
+    width: 4.6rem;
+    height: 4.6rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--main-color);
+    border-radius: 1.2rem;
+    box-shadow: 0 0 18px rgba(0, 255, 156, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(1rem);
+    transition: 0.4s ease;
+    z-index: 90;
+}
+
+.to-top.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.to-top i {
+    font-size: 2.8rem;
+    color: var(--bg-color);
+}
+
+/* ============ Responsive ============ */
+@media (max-width: 1200px) {
+    html { font-size: 55%; }
+}
+
+@media (max-width: 991px) {
+    .header { padding: 2rem 4%; }
+    section { padding: 10rem 4% 2rem; }
+    .focus-strip { padding: 2.4rem 4%; }
+    .cta-wrap { padding: 7rem 4% 2rem; }
+    .footer { padding: 6rem 4% 2.4rem; }
+
+    .services-container { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: repeat(2, 1fr); }
+    .step:not(:last-child)::after { display: none; }
+    .toolkit-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+    #menu-icon { display: block; }
+    .header-quote { display: none; }
+
+    .navbar {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        padding: 1rem 4%;
+        background: rgba(5, 11, 20, 0.97);
+        border-bottom: 1px solid rgba(0, 255, 156, 0.2);
+        display: none;
+    }
+
+    .navbar.active { display: block; }
+
+    .navbar a {
+        display: flex;
+        font-size: 2rem;
+        margin: 3rem 0;
+        border-bottom: none;
+    }
+
+    .home {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 4rem;
+    }
+
+    .home-content h1 { font-size: 5rem; }
+    .social-media { justify-content: center; }
+    .hero-cta { justify-content: center; }
+    .hero-meta { justify-content: center; }
+
+    .photo-frame { width: 72vw; margin-top: 3rem; }
+
+    .focus-strip { justify-content: center; text-align: center; }
+    .focus-strip ul { justify-content: center; }
+
+    .about {
+        flex-direction: column-reverse;
+        gap: 4rem;
+    }
+
+    .about-img { width: 70vw; }
+    .about-content .heading { text-align: center; }
+    .about-content { text-align: center; }
+
+    .heading { font-size: 4rem; }
+    .section-head h2 { font-size: 3.4rem; }
+
+    .cta-banner { flex-direction: column; text-align: center; padding: 3.6rem 2.6rem; }
+
+}
+
+@media (max-width: 600px) {
+    .process-steps { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .footer-bottom { justify-content: center; text-align: center; }
+}
+
+@media (max-width: 450px) {
+    html { font-size: 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+}
+
+
+/* ============ Responsive: contact ============ */
+@media (max-width: 991px) {
+    .contact-wrap { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .contact-card form { padding: 2.2rem 1.8rem 2.6rem; }
+}
+
+/* ============ Alama kwenye menu ============ */
+.navbar a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+}
+
+.navbar a i {
+    font-size: 2rem;
+    transition: 0.3s ease;
+}
+
+.navbar a:hover i,
+.navbar a.active i {
+    color: var(--main-color);
+    text-shadow: 0 0 12px var(--main-color);
+    transform: translateY(-2px) scale(1.15);
+}
+
+.navbar a:hover i {
+    animation: iconWiggle 0.6s ease;
+}
+
+/* ============ Keyframes za motion ============ */
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes spinRev { to { transform: rotate(-360deg); } }
+@keyframes blink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
+@keyframes shimmer { to { background-position: 300% 0; } }
+@keyframes iconWiggle {
+    0%, 100% { rotate: 0deg; }
+    25% { rotate: -16deg; }
+    50% { rotate: 14deg; }
+    75% { rotate: -7deg; }
+}
+@keyframes iconPop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.5) rotate(-10deg); }
+    100% { transform: scale(1); }
+}
+@keyframes iconFloat {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -0.6rem; }
+}
+@keyframes pulseIcon {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.18); opacity: 0.75; }
+}
+@keyframes ringOut {
+    0% { transform: scale(1); opacity: 0.7; }
+    100% { transform: scale(1.7); opacity: 0; }
+}
+@keyframes ping {
+    0% { transform: scale(0.4); opacity: 0; }
+    15% { transform: scale(1); opacity: 1; }
+    60%, 100% { transform: scale(2.6); opacity: 0; }
+}
+@keyframes planeFly {
+    0% { transform: translate(0, 0) rotate(0); opacity: 1; }
+    60% { transform: translate(40px, -40px) rotate(-20deg); opacity: 0; }
+    61% { transform: translate(-40px, 40px); opacity: 0; }
+    100% { transform: translate(0, 0); opacity: 1; }
+}
+
+/* ============ Effects za jumla ============ */
+.home-content h1 {
+    background: linear-gradient(90deg, var(--text-color), var(--main-color), var(--accent-color), var(--text-color));
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 8s linear infinite;
+}
+
+.eyebrow::after {
+    content: "_";
+    color: var(--accent-color);
+    animation: blink 1s steps(1) infinite;
+}
+
+/* Alama zinazoelea na kuzunguka */
+.svc-icon i,
+.focus-strip li i,
+.tool-group li i {
+    animation: iconFloat 3.2s ease-in-out infinite;
+}
+
+.focus-strip li:nth-child(2) i { animation-delay: -0.6s; }
+.focus-strip li:nth-child(3) i { animation-delay: -1.2s; }
+.focus-strip li:nth-child(4) i { animation-delay: -1.8s; }
+.focus-strip li:nth-child(5) i { animation-delay: -2.4s; }
+.tool-group li:nth-child(2) i { animation-delay: -0.8s; }
+.tool-group li:nth-child(3) i { animation-delay: -1.6s; }
+.tool-group li:nth-child(4) i { animation-delay: -2.4s; }
+
+.services-box:hover .svc-icon i {
+    animation: iconWiggle 0.7s ease;
+}
+
+.tool-group li:hover i {
+    animation: iconPop 0.5s ease;
+}
+
+.social-media a:hover i,
+.footer-col a:hover i {
+    animation: iconWiggle 0.6s ease;
+}
+
+.step-icon {
+    position: relative;
+}
+
+.step-icon::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 1.4rem;
+    border: 1px solid var(--main-color);
+    animation: ringOut 2.8s ease-out infinite;
+}
+
+.step:nth-child(2) .step-icon::after { animation-delay: 0.5s; }
+.step:nth-child(3) .step-icon::after { animation-delay: 1s; }
+.step:nth-child(4) .step-icon::after { animation-delay: 1.5s; }
+
+.step-icon i {
+    transition: 0.3s ease;
+}
+
+.step:hover .step-icon i {
+    animation: iconWiggle 0.7s ease;
+}
+
+.to-top i {
+    animation: iconFloat 1.8s ease-in-out infinite;
+}
+
+.tech-chip i,
+.hero-meta i {
+    animation: iconFloat 3s ease-in-out infinite;
+}
+
+/* Pete zinazozunguka nyuma ya picha ya hero */
+.orbit {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    width: 128%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px dashed rgba(0, 200, 255, 0.35);
+    z-index: 0;
+    pointer-events: none;
+    animation: spin 28s linear infinite;
+}
+
+.orbit::after {
+    content: "";
+    position: absolute;
+    top: -0.5rem;
+    left: 50%;
+    width: 1rem;
+    height: 1rem;
+    margin-left: -0.5rem;
+    border-radius: 50%;
+    background: var(--accent-color);
+    box-shadow: 0 0 14px var(--accent-color);
+}
+
+.orbit-b {
+    width: 104%;
+    border-color: rgba(0, 255, 156, 0.3);
+    animation: spinRev 18s linear infinite;
+}
+
+.orbit-b::after {
+    background: var(--main-color);
+    box-shadow: 0 0 14px var(--main-color);
+}
+
+/* ============ Kitu cha teknolojia kinachomfuata mouse ============ */
+.mouse-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 46rem;
+    height: 46rem;
+    margin: -23rem 0 0 -23rem;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 255, 156, 0.1), rgba(0, 200, 255, 0.05) 40%, transparent 70%);
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.cursor-hud {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.mouse-glow.visible,
+.cursor-hud.visible {
+    opacity: 1;
+}
+
+.hud-ring {
+    position: absolute;
+    top: 0;
+    left: 0;
+    translate: -50% -50%;
+    border-radius: 50%;
+}
+
+.hud-outer {
+    width: 5.6rem;
+    height: 5.6rem;
+    border: 2px dashed rgba(0, 255, 156, 0.75);
+    box-shadow: 0 0 16px rgba(0, 255, 156, 0.25);
+    animation: spin 6s linear infinite;
+    transition: width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
+}
+
+.hud-outer::before {
+    content: "";
+    position: absolute;
+    top: -0.5rem;
+    left: 50%;
+    width: 0.9rem;
+    height: 0.9rem;
+    margin-left: -0.45rem;
+    border-radius: 50%;
+    background: var(--accent-color);
+    box-shadow: 0 0 12px var(--accent-color);
+}
+
+.hud-inner {
+    width: 3.4rem;
+    height: 3.4rem;
+    border: 2px solid transparent;
+    border-top-color: var(--accent-color);
+    border-bottom-color: var(--main-color);
+    animation: spinRev 2.2s linear infinite;
+    transition: width 0.3s ease, height 0.3s ease;
+}
+
+.hud-dot {
+    width: 0.7rem;
+    height: 0.7rem;
+    background: var(--main-color);
+    box-shadow: 0 0 12px var(--main-color);
+}
+
+.cursor-hud.active .hud-outer {
+    width: 8.4rem;
+    height: 8.4rem;
+    border-color: var(--accent-color);
+}
+
+.cursor-hud.active .hud-inner {
+    width: 5.2rem;
+    height: 5.2rem;
+}
+
+.cursor-hud.pressed .hud-outer {
+    width: 4rem;
+    height: 4rem;
+}
+
+@media (pointer: coarse) {
+    .cursor-hud,
+    .mouse-glow { display: none; }
+}

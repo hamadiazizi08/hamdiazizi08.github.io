@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio of Hamdi Developer - Web &amp; Flutter App Developer">
+    <title>Hamdi Developer | Portfolio</title>
+
+    <!-- Icons -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="./css/style.css">
+
+    <!-- Developer effects layer (boot screen, HUD, terminal, tilt, glitch...) -->
+    <link rel="stylesheet" href="./css/effects.css">
+</head>
+
+<body>
+
+    <!-- Boot screen ya terminal (inaonekana mara moja kwa kila session) -->
+    <div id="fx-boot" aria-hidden="true">
+        <div class="fx-boot-box">
+            <div class="fx-boot-title"><span>HAMDI.SYS</span><small>v2026</small></div>
+            <div class="fx-bl">&gt; initializing hamdi.sys ............ <span class="ok">OK</span></div>
+            <div class="fx-bl">&gt; loading html &middot; css &middot; js ....... <span class="ok">OK</span></div>
+            <div class="fx-bl">&gt; mounting flutter &middot; dart ........ <span class="ok">OK</span></div>
+            <div class="fx-bl">&gt; compiling interface ............ <span class="ok">OK</span></div>
+            <div class="fx-bl">&gt; welcome, visitor. access granted.</div>
+            <div class="fx-bar"><i></i></div>
+            <div class="fx-meta"><span>click or press any key to skip</span><span class="fx-pct">0%</span></div>
+        </div>
+    </div>
+    <script>try { if (sessionStorage.getItem('fxBooted')) document.getElementById('fx-boot').remove(); } catch (e) {}</script>
+
+    <!-- Background ya code (Matrix rain) -->
+    <canvas id="code-bg" aria-hidden="true"></canvas>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-glow" aria-hidden="true"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <a href="#home" class="logo">&lt;<span>Hamdi</span>/&gt;</a>
+
+        <i class='bx bx-menu' id="menu-icon" aria-label="Open menu"></i>
+
+        <nav class="navbar">
+            <a href="#home" class="active"><i class='bx bx-home-alt'></i> Home</a>
+            <a href="#about"><i class='bx bx-user'></i> About</a>
+            <a href="#services"><i class='bx bx-layer'></i> Services</a>
+            <a href="#portfolio"><i class='bx bx-folder-open'></i> Portfolio</a>
+            <a href="#contact"><i class='bx bx-envelope'></i> Contact</a>
+        </nav>
+
+        <a href="#contact" class="btn header-quote">Get a quote <i class='bx bx-right-arrow-alt'></i></a>
+    </header>
+    <div class="scroll-progress" id="scroll-progress"></div>
+
+    <!-- Home -->
+    <section class="home" id="home">
+        <div class="home-content">
+            <h3>Hello, It's Me</h3>
+            <h1>Hamdi Developer</h1>
+            <h3>And I'm a <span class="multiple-text"></span></h3>
+            <p>
+                I know more than three programming languages, including HTML, CSS, JavaScript, PHP and Python.
+                I build modern websites, backends (PHP, Python, Django, SQL) and mobile apps with Flutter and Dart.
+                I also improve existing websites so they look modern, load fast and are easy to use.
+            </p>
+
+            <div class="hero-cta">
+                <a href="#contact" class="btn">Start a conversation <i class='bx bx-right-arrow-alt'></i></a>
+                <a href="#portfolio" class="btn btn-outline">View my work</a>
+                <a href="#" class="btn btn-outline">Download CV</a>
+            </div>
+
+            <div class="hero-meta">
+                <span><i class='bx bx-map'></i> Tanzania</span>
+                <span><i class='bx bx-bolt-circle'></i> Clean, fast &amp; modern work</span>
+            </div>
+
+            <div class="social-media">
+                <a href="https://www.facebook.com/share/1BihkzH339/" target="_blank" rel="noopener" aria-label="Facebook"><i class='bx bxl-facebook'></i></a>
+                <a href="https://www.instagram.com/azizi_hamadi3?igsh=MWtjaTZ0eXlzeDRsYg==" target="_blank" rel="noopener" aria-label="Instagram"><i class='bx bxl-instagram'></i></a>
+                <a href="https://wa.link/vp9y1p" target="_blank" rel="noopener" aria-label="WhatsApp"><i class='bx bxl-whatsapp'></i></a>
+                <a href="https://github.com/developer1966/HTML.git" target="_blank" rel="noopener" aria-label="GitHub"><i class='bx bxl-github'></i></a>
+                <a href="tel:+255611861478" aria-label="Call me"><i class='bx bx-phone-call'></i></a>
+            </div>
+        </div>
+
+        <div class="home-img">
+            <div class="photo-frame">
+                <span class="orbit orbit-a"></span>
+                <span class="orbit orbit-b"></span>
+                <div class="photo-shape"></div>
+                <img src="images/Azizi.png" alt="Hamdi Developer">
+
+                <span class="tech-chip chip-html"><i class='bx bxl-html5'></i> HTML</span>
+                <span class="tech-chip chip-css"><i class='bx bxl-css3'></i> CSS</span>
+                <span class="tech-chip chip-js"><i class='bx bxl-javascript'></i> JS</span>
+                <span class="tech-chip chip-status"><b class="dot"></b> Available for work</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Focus strip -->
+    <div class="focus-strip">
+        <span class="strip-label">What I focus on</span>
+        <ul>
+            <li><i class='bx bx-bolt-circle'></i> Fast websites</li>
+            <li><i class='bx bx-mobile-alt'></i> Mobile-friendly</li>
+            <li><i class='bx bx-code-curly'></i> Clean code</li>
+            <li><i class='bx bx-search-alt'></i> SEO-ready</li>
+            <li><i class='bx bx-devices'></i> Flutter apps</li>
+            <li><i class='bx bx-server'></i> Backend &amp; APIs</li>
+        </ul>
+    </div>
+
+    <!-- About -->
+    <section class="about" id="about">
+        <div class="about-img">
+            <img src="images/AZIZ.png" alt="Hamdi Developer at work">
+        </div>
+
+        <div class="about-content">
+            <h2 class="heading">About <span>Me</span></h2>
+            <h3>Web &amp; App Developer</h3>
+            <p>
+                Hi, I'm Hamdi, a creative developer who loves building web apps and mobile apps
+                that are easy to use, fit every screen size and look great.
+                I have a strong base in HTML, CSS and JavaScript, I build backends with PHP, Python and Django
+                on top of SQL databases, and I use Flutter and Dart to build apps for Android and iOS.
+            </p>
+            <p>
+                I'm always ready to learn new technology. Whether I'm building a clean UI or making
+                a website faster, my goal is to create work that looks good and feels friendly to use.
+                When I'm not writing code, I like following design trends and trying new tools.
+            </p>
+            <a href="#contact" class="btn">Read More</a>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services" id="services">
+        <div class="section-head">
+            <span class="eyebrow">What I do</span>
+            <h2>Clean code. <em>Smooth apps.</em> Smart design.</h2>
+            <p>The services I offer, from websites to mobile apps.</p>
+        </div>
+
+        <div class="services-container">
+            <article class="services-box">
+                <div class="svc-icon"><i class='bx bx-code-alt'></i></div>
+                <div class="svc-body">
+                    <div class="svc-top"><h3>Web Development</h3><span class="box-num">// 01</span></div>
+                    <p>Modern, fast websites with a solid backend, built to fit every screen.</p>
+                    <ul class="svc-tags"><li>Responsive</li><li>Fast</li><li>Backend</li><li>Fixes</li></ul>
+                    <a href="#contact" class="card-link">Get a quote <i class='bx bx-right-arrow-alt'></i></a>
+                </div>
+            </article>
+
+            <article class="services-box featured">
+                <div class="svc-icon"><i class='bx bx-mobile-alt'></i></div>
+                <div class="svc-body">
+                    <div class="svc-top"><h3>App Development</h3><span class="box-num">// 02</span></div>
+                    <p>Mobile apps with Flutter and Dart. One codebase for Android and iOS.</p>
+                    <ul class="svc-tags"><li>Flutter</li><li>Dart</li><li>Android</li><li>iOS</li></ul>
+                    <a href="#contact" class="card-link">Get a quote <i class='bx bx-right-arrow-alt'></i></a>
+                </div>
+            </article>
+
+            <article class="services-box">
+                <div class="svc-icon"><i class='bx bxs-paint'></i></div>
+                <div class="svc-body">
+                    <div class="svc-top"><h3>Graphic Design</h3><span class="box-num">// 03</span></div>
+                    <p>Logos, posters and a brand look that people remember.</p>
+                    <ul class="svc-tags"><li>Logos</li><li>Posters</li><li>Branding</li></ul>
+                    <a href="#contact" class="card-link">Get a quote <i class='bx bx-right-arrow-alt'></i></a>
+                </div>
+            </article>
+
+            <article class="services-box">
+                <div class="svc-icon"><i class='bx bx-bar-chart-alt'></i></div>
+                <div class="svc-body">
+                    <div class="svc-top"><h3>Digital Marketing</h3><span class="box-num">// 04</span></div>
+                    <p>Grow your online presence and reach more customers.</p>
+                    <ul class="svc-tags"><li>Social</li><li>Awareness</li><li>Leads</li></ul>
+                    <a href="#contact" class="card-link">Get a quote <i class='bx bx-right-arrow-alt'></i></a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Process -->
+    <section class="process" id="process">
+        <div class="section-head">
+            <span class="eyebrow">How I work</span>
+            <h2>A clear process from <em>idea to launch.</em></h2>
+            <p>Good work starts with a good plan, from the first idea to launch day.</p>
+        </div>
+
+        <div class="process-steps">
+            <div class="step">
+                <div class="step-icon"><i class='bx bx-conversation'></i></div>
+                <span class="step-label">Step 1</span>
+                <h3>Understand the idea</h3>
+                <p>We start with your goals and what you want to achieve.</p>
+            </div>
+            <div class="step">
+                <div class="step-icon"><i class='bx bxs-paint'></i></div>
+                <span class="step-label">Step 2</span>
+                <h3>Design the look</h3>
+                <p>I plan the look and layout of the pages or app screens.</p>
+            </div>
+            <div class="step">
+                <div class="step-icon"><i class='bx bx-code-alt'></i></div>
+                <span class="step-label">Step 3</span>
+                <h3>Build &amp; test</h3>
+                <p>I write clean code and test it on different devices.</p>
+            </div>
+            <div class="step">
+                <div class="step-icon"><i class='bx bx-rocket'></i></div>
+                <span class="step-label">Step 4</span>
+                <h3>Launch &amp; support</h3>
+                <p>We launch the project and I stay around to help whenever you need me.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Toolkit / Tech stack -->
+    <section class="toolkit" id="toolkit">
+        <div class="section-head">
+            <span class="eyebrow">Toolkit</span>
+            <h2>The right tools to <em>build it well.</em></h2>
+            <p>The languages and tools I use, from the screen your visitor sees to the database behind it.</p>
+        </div>
+
+        <!-- How the parts of a project connect (click a part to filter) -->
+        <div class="stack-flow" role="group" aria-label="How the parts of a project connect. Click a part to filter the tools.">
+            <button type="button" class="flow-node" data-cat="frontend" aria-pressed="false">
+                <span class="fn-icon"><i class='bx bx-window-alt'></i></span>
+                <b>Frontend</b>
+                <small>HTML &middot; CSS &middot; JS &middot; Flutter</small>
+            </button>
+            <div class="flow-link" aria-hidden="true"><span>HTTP request</span></div>
+            <button type="button" class="flow-node" data-cat="backend" aria-pressed="false">
+                <span class="fn-icon"><i class='bx bx-server'></i></span>
+                <b>Backend</b>
+                <small>PHP &middot; Python &middot; Django</small>
+            </button>
+            <div class="flow-link" aria-hidden="true"><span>SQL query</span></div>
+            <button type="button" class="flow-node" data-cat="database" aria-pressed="false">
+                <span class="fn-icon"><i class='bx bx-data'></i></span>
+                <b>Database</b>
+                <small>SQL &middot; MySQL &middot; PostgreSQL</small>
+            </button>
+        </div>
+
+        <div class="stack-filter" role="group" aria-label="Filter tools by category">
+            <button type="button" class="on" data-cat="all" aria-pressed="true">All</button>
+            <button type="button" data-cat="frontend" aria-pressed="false">Frontend</button>
+            <button type="button" data-cat="mobile" aria-pressed="false">Mobile</button>
+            <button type="button" data-cat="backend" aria-pressed="false">Backend</button>
+            <button type="button" data-cat="database" aria-pressed="false">Database</button>
+            <button type="button" data-cat="workflow" aria-pressed="false">Workflow</button>
+        </div>
+
+        <div class="toolkit-grid">
+            <div class="tool-group" data-cat="frontend">
+                <h4><i class='bx bx-window-alt'></i> Web (Frontend)</h4>
+                <ul>
+                    <li><i class='bx bxl-html5'></i> HTML5</li>
+                    <li><i class='bx bxl-css3'></i> CSS3</li>
+                    <li><i class='bx bxl-javascript'></i> JavaScript</li>
+                    <li><i class='bx bxl-bootstrap'></i> Bootstrap</li>
+                </ul>
+            </div>
+
+            <div class="tool-group featured" data-cat="mobile">
+                <h4><i class='bx bx-mobile-alt'></i> Application Development</h4>
+                <ul>
+                    <li><i class='bx bx-mobile-alt'></i> Flutter</li>
+                    <li><i class='bx bx-code-curly'></i> Dart</li>
+                    <li><i class='bx bxl-android'></i> Android</li>
+                    <li><i class='bx bxl-apple'></i> iOS</li>
+                </ul>
+            </div>
+
+            <div class="tool-group" data-cat="backend">
+                <h4><i class='bx bx-server'></i> Backend</h4>
+                <ul>
+                    <li><i class='bx bxl-php'></i> PHP</li>
+                    <li><i class='bx bxl-python'></i> Python</li>
+                    <li><i class='bx bxl-django'></i> Django</li>
+                    <li><i class='bx bx-transfer'></i> REST APIs</li>
+                    <li><i class='bx bx-lock-alt'></i> Authentication</li>
+                </ul>
+            </div>
+
+            <div class="tool-group" data-cat="database">
+                <h4><i class='bx bx-data'></i> Databases</h4>
+                <ul>
+                    <li><i class='bx bxs-data'></i> SQL</li>
+                    <li><i class='bx bx-table'></i> MySQL</li>
+                    <li><i class='bx bxl-postgresql'></i> PostgreSQL</li>
+                    <li><i class='bx bx-sitemap'></i> Database design</li>
+                </ul>
+            </div>
+
+            <div class="tool-group" data-cat="workflow">
+                <h4><i class='bx bx-git-branch'></i> Tools &amp; Workflow</h4>
+                <ul>
+                    <li><i class='bx bxl-git'></i> Git</li>
+                    <li><i class='bx bxl-github'></i> GitHub</li>
+                    <li><i class='bx bx-devices'></i> Responsive design</li>
+                    <li><i class='bx bx-bolt-circle'></i> Web performance</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Code editor -->
+    <section class="dev-editor" id="editor">
+        <div class="section-head">
+            <span class="eyebrow">Source</span>
+            <h2>Code is <em>my language.</em></h2>
+            <p>See how I write code. Pick a tab to open a different file.</p>
+        </div>
+
+        <div class="ed-window" id="ed">
+            <div class="ed-bar">
+                <span class="t-dot r"></span><span class="t-dot y"></span><span class="t-dot g"></span>
+                <div class="ed-tabs" role="tablist" aria-label="Files">
+                    <button type="button" role="tab" class="on" data-file="profile.js" aria-selected="true">profile.js</button>
+                    <button type="button" role="tab" data-file="app.dart" aria-selected="false">app.dart</button>
+                    <button type="button" role="tab" data-file="models.py" aria-selected="false">models.py</button>
+                    <button type="button" role="tab" data-file="api.php" aria-selected="false">api.php</button>
+                    <button type="button" role="tab" data-file="schema.sql" aria-selected="false">schema.sql</button>
+                    <button type="button" role="tab" data-file="style.css" aria-selected="false">style.css</button>
+                </div>
+                <button type="button" class="ed-copy">Copy</button>
+            </div>
+            <div class="ed-main">
+                <div class="ed-gut" aria-hidden="true">1</div>
+                <pre class="ed-code"><code></code></pre>
+            </div>
+            <div class="ed-status">
+                <span>&#9095; main</span>
+                <span>&#10003; 0 errors</span>
+                <span class="ed-lang">JavaScript</span>
+                <span>UTF-8</span>
+                <span class="ed-pos">Ln 1, Col 1</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Globe: mgeni anaonyeshwa alipo -->
+    <section class="dev-globe" id="globe">
+        <div class="section-head">
+            <span class="eyebrow">Where are you?</span>
+            <h2>You are <em>here.</em> I am <em>there.</em></h2>
+            <p>The spinning globe shows where you are and how far you are from me in Tanzania.</p>
+        </div>
+
+        <div class="globe-wrap">
+            <div class="globe-stage">
+                <canvas id="globe-cv" role="img" aria-label="Spinning globe showing your location and Tanzania"></canvas>
+                <div class="gl-legend" aria-hidden="true">
+                    <span><i class="you"></i> You</span>
+                    <span><i class="az"></i> Hamdi</span>
+                </div>
+            </div>
+
+            <aside class="globe-card">
+                <div class="gl-head">
+                    <span class="gl-title"><i class='bx bx-current-location'></i> location.scan()</span>
+                    <span class="gl-status" data-state="search" role="status">Finding your location…</span>
+                </div>
+                <dl class="gl-rows"></dl>
+                <div class="gl-actions">
+                    <button type="button" class="gl-btn" data-act="me"><i class='bx bx-target-lock'></i> Me</button>
+                    <button type="button" class="gl-btn" data-act="hamdi"><i class='bx bx-code-alt'></i> Hamdi</button>
+                    <button type="button" class="gl-btn" data-act="both"><i class='bx bx-git-compare'></i> Both</button>
+                    <button type="button" class="gl-btn" data-act="spin" aria-pressed="true"><i class='bx bx-revision'></i> Spin</button>
+                    <button type="button" class="gl-btn gl-gps" data-act="gps"><i class='bx bx-map-pin'></i> Use precise GPS</button>
+                </div>
+                <p class="gl-note">Drag the globe to spin it. Your location is estimated from your IP address by an outside service (geojs.io) and is not stored on this website. GPS is only used if you press the button.</p>
+            </aside>
+        </div>
+    </section>
+
+    <!-- Interactive terminal -->
+    <section class="dev-terminal" id="terminal">
+        <div class="section-head">
+            <span class="eyebrow">Terminal</span>
+            <h2>Talk to my <em>terminal.</em></h2>
+            <p>Type a command like <b>help</b> or <b>whoami</b>. Press <b>Ctrl + K</b> to open the command palette.</p>
+        </div>
+
+        <div class="term-window" id="term">
+            <div class="term-bar">
+                <span class="t-dot r"></span><span class="t-dot y"></span><span class="t-dot g"></span>
+                <span class="t-title">hamdi@portfolio: ~</span>
+                <span class="t-live"><b class="t-pulse"></b> bash</span>
+            </div>
+            <div class="term-body">
+                <div class="term-out" aria-live="polite"></div>
+                <form class="term-form" autocomplete="off">
+                    <label for="term-input" class="t-prompt">hamdi@portfolio:~$</label>
+                    <input id="term-input" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Terminal command">
+                </form>
+            </div>
+            <div class="term-chips">
+                <button type="button" data-cmd="help">help</button>
+                <button type="button" data-cmd="whoami">whoami</button>
+                <button type="button" data-cmd="skills">skills</button>
+                <button type="button" data-cmd="projects">projects</button>
+                <button type="button" data-cmd="contact">contact</button>
+                <button type="button" data-cmd="neofetch">neofetch</button>
+                <button type="button" data-cmd="matrix">matrix</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section class="portfolio" id="portfolio">
+        <div class="section-head">
+            <span class="eyebrow">Selected work</span>
+            <h2>Ideas brought to life <em>through code.</em></h2>
+            <p>A few of the projects I have worked on.</p>
+        </div>
+
+        <div class="portfolio-container">
+            <article class="portfolio-box">
+                <div class="portfolio-thumb">
+                    <img src="images/tech1.png" alt="Business Website">
+                </div>
+                <div class="portfolio-body">
+                    <span class="tag">Web</span>
+                    <h4>Business Website</h4>
+                    <p>A modern business website that works on every device and loads fast.</p>
+                    <a href="#" class="project-link">Explore project <i class='bx bx-right-arrow-alt'></i></a>
+                </div>
+            </article>
+
+            <article class="portfolio-box">
+                <div class="portfolio-thumb">
+                    <img src="images/tech1.png" alt="Landing Page">
+                </div>
+                <div class="portfolio-body">
+                    <span class="tag">Web</span>
+                    <h4>Landing Page</h4>
+                    <p>A clean one-page site that draws visitors in and gets them to take action.</p>
+                    <a href="#" class="project-link">Explore project <i class='bx bx-right-arrow-alt'></i></a>
+                </div>
+            </article>
+
+            <article class="portfolio-box">
+                <div class="portfolio-thumb">
+                    <img src="images/tech1.png" alt="Mobile App">
+                </div>
+                <div class="portfolio-body">
+                    <span class="tag">Flutter &middot; Dart</span>
+                    <h4>Mobile App</h4>
+                    <p>A phone app built with Flutter and Dart that runs on Android and iOS from one codebase.</p>
+                    <a href="#" class="project-link">Explore project <i class='bx bx-right-arrow-alt'></i></a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- CTA banner -->
+    <div class="cta-wrap">
+        <div class="cta-banner">
+            <div>
+                <h2>Have an idea? Let's build it.</h2>
+                <p>Tell me your goals and I will help you find a practical way to reach them.</p>
+            </div>
+            <a href="#contact" class="btn">Start a conversation <i class='bx bx-right-arrow-alt'></i></a>
+        </div>
+    </div>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <div class="section-head">
+            <span class="eyebrow">Contact</span>
+            <h2>Let's build something <em>amazing together.</em></h2>
+            <p>Send me your idea and I will reply quickly.</p>
+        </div>
+
+        <div class="contact-wrap">
+            <aside class="contact-info">
+                <div class="radar" aria-hidden="true">
+                    <span class="blip b1"></span>
+                    <span class="blip b2"></span>
+                    <span class="blip b3"></span>
+                    <i class='bx bx-broadcast'></i>
+                </div>
+                <p class="radar-text"><b class="dot-live"></b> Open for new projects</p>
+
+                <a href="tel:+255611861478" class="info-item">
+                    <span class="info-icon"><i class='bx bx-phone-call'></i></span>
+                    <div><small>Call me</small><strong>+255 611 861 478</strong></div>
+                </a>
+                <a href="https://wa.link/vp9y1p" target="_blank" rel="noopener" class="info-item">
+                    <span class="info-icon"><i class='bx bxl-whatsapp'></i></span>
+                    <div><small>WhatsApp</small><strong>Chat with me</strong></div>
+                </a>
+                <a href="mailto:youremail@example.com" class="info-item">
+                    <span class="info-icon"><i class='bx bx-envelope'></i></span>
+                    <div><small>Email</small><strong>youremail@example.com</strong></div>
+                </a>
+                <div class="info-item">
+                    <span class="info-icon"><i class='bx bx-map'></i></span>
+                    <div><small>Location</small><strong>Tanzania</strong></div>
+                </div>
+            </aside>
+
+            <div class="contact-card">
+                <div class="card-inner">
+                    <div class="card-bar">
+                        <span class="win-dot r"></span><span class="win-dot y"></span><span class="win-dot g"></span>
+                        <span class="file"><i class='bx bx-code-curly'></i> contact.js</span>
+                        <span class="status"><b class="dot-live"></b> online</span>
+                    </div>
+
+                    <form id="contact-form" action="#" method="post">
+                        <p class="code-line"><span class="kw">const</span> message <span class="op">=</span> <span class="str">"Let's talk"</span><span class="caret"></span></p>
+
+                        <div class="form-grid">
+                            <div class="field">
+                                <i class='bx bx-user'></i>
+                                <input type="text" name="name" id="f-name" placeholder=" " required>
+                                <label for="f-name">Full Name</label>
+                            </div>
+                            <div class="field">
+                                <i class='bx bx-envelope'></i>
+                                <input type="email" name="email" id="f-email" placeholder=" " required>
+                                <label for="f-email">Email Address</label>
+                            </div>
+                            <div class="field">
+                                <i class='bx bx-phone'></i>
+                                <input type="tel" name="phone" id="f-phone" placeholder=" ">
+                                <label for="f-phone">Mobile Number</label>
+                            </div>
+                            <div class="field">
+                                <i class='bx bx-edit-alt'></i>
+                                <input type="text" name="subject" id="f-subject" placeholder=" ">
+                                <label for="f-subject">Subject</label>
+                            </div>
+                            <div class="field full">
+                                <i class='bx bx-message-square-detail'></i>
+                                <textarea name="message" id="f-message" rows="6" placeholder=" " required></textarea>
+                                <label for="f-message">Your Message</label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn send-btn"><span>Send Message</span> <i class='bx bxs-paper-plane'></i></button>
+                        <p class="form-note" id="form-note" role="status"></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <a href="#home" class="logo">&lt;<span>Hamdi</span>/&gt;</a>
+                <p>Websites and mobile apps (Flutter &amp; Dart) that look good and work well.</p>
+                <div class="social-media small">
+                    <a href="https://www.facebook.com/share/1BihkzH339/" target="_blank" rel="noopener" aria-label="Facebook"><i class='bx bxl-facebook'></i></a>
+                    <a href="https://www.instagram.com/azizi_hamadi3?igsh=MWtjaTZ0eXlzeDRsYg==" target="_blank" rel="noopener" aria-label="Instagram"><i class='bx bxl-instagram'></i></a>
+                    <a href="https://wa.link/vp9y1p" target="_blank" rel="noopener" aria-label="WhatsApp"><i class='bx bxl-whatsapp'></i></a>
+                    <a href="https://github.com/developer1966/HTML.git" target="_blank" rel="noopener" aria-label="GitHub"><i class='bx bxl-github'></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Pages</h4>
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#portfolio">Portfolio</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <a href="tel:+255611861478"><i class='bx bx-phone'></i> +255 611 861 478</a>
+                <a href="mailto:youremail@example.com"><i class='bx bx-envelope'></i> youremail@example.com</a>
+                <span><i class='bx bx-map'></i> Tanzania</span>
+            </div>
+
+            <div class="footer-col">
+                <h4>Tech</h4>
+                <span>HTML &middot; CSS &middot; JavaScript</span>
+                <span>Flutter &middot; Dart</span>
+                <span>PHP &middot; Python &middot; Django</span>
+                <span>SQL &middot; MySQL &middot; PostgreSQL</span>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 by Asakecode | All Rights Reserved.</p>
+            <span class="footer-tag">CODE &middot; DESIGN &middot; IMPACT</span>
+        </div>
+    </footer>
+
+    <a href="#home" class="to-top" id="to-top" aria-label="Back to top"><i class='bx bx-up-arrow-alt'></i></a>
+
+    <!-- Kitu cha teknolojia kinachomfuata mouse -->
+    <div class="mouse-glow" aria-hidden="true"></div>
+    <div class="cursor-hud" aria-hidden="true">
+        <div class="hud-ring hud-outer"></div>
+        <div class="hud-ring hud-inner"></div>
+        <div class="hud-ring hud-dot"></div>
+    </div>
+
+    <!-- Libraries -->
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+
+    <!-- Custom JS -->
+    <script src="./aziz.js"></script>
+
+    <!-- Developer effects layer -->
+    <script src="./effects.js"></script>
+    <script src="robot.js"></script>
+</body>
+
+</html>
